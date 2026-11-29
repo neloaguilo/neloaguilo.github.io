@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Autorización de TikTok</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>Autorización de TikTok · Vida Oculta Auto</h1>
+<div id="ok" hidden>
+<p>Copia este código y pégalo en la terminal del servidor, donde se está ejecutando <code>auth.mjs</code>:</p>
+<p><textarea id="code" readonly rows="4" style="width:100%;font-family:monospace"></textarea></p>
+<p><button id="copy">Copiar código</button> <span class="mut" id="st"></span></p>
+<p class="mut">El código caduca en unos minutos y solo sirve una vez. Esta página no guarda ni envía nada.</p>
+</div>
+<p id="err" hidden></p>
+<footer><a href="index.html">Inicio</a> · <a href="privacidad.html">Política de privacidad</a> · <a href="terminos.html">Condiciones del servicio</a></footer>
+</main>
+<script>
+const q=new URLSearchParams(location.search);
+if(q.get('code')){document.getElementById('ok').hidden=false;document.getElementById('code').value=q.get('code');
+document.getElementById('st').textContent='Comprobación: '+(q.get('state')||'');
+document.getElementById('copy').onclick=()=>{const t=document.getElementById('code');t.select();navigator.clipboard?.writeText(t.value);};}
+else{const e=document.getElementById('err');e.hidden=false;e.textContent=q.get('error')?('TikTok devolvió un error: '+q.get('error')+' '+(q.get('error_description')||'')):'Esta página solo se usa al autorizar la herramienta en TikTok.';}
+history.replaceState(null,'',location.pathname);
+</script>
+</body></html>
